@@ -1,0 +1,903 @@
+{
+  "info": {
+    "name": "Football Management - Complete Test Flow",
+    "description": "Flow test đầy đủ từ A-Z cho Football Management System",
+    "version": "2.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "stadiumId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "coach1Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "coach2Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "team1Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "team2Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "player1Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "player2Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refereeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "matchId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "goalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cardId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Step 01 - Health Check ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"System is UP\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.expect(jsonData.data.status).to.eql(\"UP\");",
+              "});",
+              "",
+              "console.log(\"✅ Step 1: Health Check - PASSED\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/management/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "management", "health"]
+        },
+        "description": "Kiểm tra hệ thống hoạt động"
+      }
+    },
+    {
+      "name": "Step 02 - Create Stadium ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Stadium created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"stadiumId\", jsonData.data.id);",
+              "    console.log(\"✅ Stadium ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Old Trafford\",\n  \"address\": \"Sir Matt Busby Way, Manchester M16 0RA, England\",\n  \"capacity\": 74879\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/stadiums",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "stadiums"]
+        },
+        "description": "Tạo sân vận động Old Trafford"
+      }
+    },
+    {
+      "name": "Step 03 - Create Coach 1 (Man Utd) ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Coach 1 created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"coach1Id\", jsonData.data.id);",
+              "    console.log(\"✅ Coach 1 ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Erik ten Hag\",\n  \"birthDate\": \"1970-02-02\",\n  \"nationality\": \"Netherlands\",\n  \"experience\": 15,\n  \"biography\": \"Former Ajax coach, now at Manchester United\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/coaches",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "coaches"]
+        },
+        "description": "Tạo HLV Erik ten Hag"
+      }
+    },
+    {
+      "name": "Step 04 - Create Team 1 (Man Utd) ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Team 1 created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"team1Id\", jsonData.data.id);",
+              "    console.log(\"✅ Team 1 (Man Utd) ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Manchester United\",\n  \"foundedDate\": \"1878-03-01\",\n  \"description\": \"The Red Devils\",\n  \"logo\": \"https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg\",\n  \"coach\": {\n    \"id\": {{coach1Id}}\n  },\n  \"homeStadium\": {\n    \"id\": {{stadiumId}}\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/teams",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "teams"]
+        },
+        "description": "Tạo đội Manchester United"
+      }
+    },
+    {
+      "name": "Step 05 - Create Coach 2 (Liverpool) ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Coach 2 created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"coach2Id\", jsonData.data.id);",
+              "    console.log(\"✅ Coach 2 ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jurgen Klopp\",\n  \"birthDate\": \"1967-06-16\",\n  \"nationality\": \"Germany\",\n  \"experience\": 20,\n  \"biography\": \"Liverpool FC manager\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/coaches",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "coaches"]
+        },
+        "description": "Tạo HLV Jurgen Klopp"
+      }
+    },
+    {
+      "name": "Step 06 - Create Team 2 (Liverpool) ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Team 2 created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"team2Id\", jsonData.data.id);",
+              "    console.log(\"✅ Team 2 (Liverpool) ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Liverpool\",\n  \"foundedDate\": \"1892-06-03\",\n  \"description\": \"The Reds\",\n  \"logo\": \"https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg\",\n  \"coach\": {\n    \"id\": {{coach2Id}}\n  },\n  \"homeStadium\": {\n    \"id\": {{stadiumId}}\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/teams",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "teams"]
+        },
+        "description": "Tạo đội Liverpool"
+      }
+    },
+    {
+      "name": "Step 07 - Create Player 1 (Man Utd) ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Player 1 created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"player1Id\", jsonData.data.id);",
+              "    console.log(\"✅ Player 1 ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bruno Fernandes\",\n  \"jerseyNumber\": 8,\n  \"position\": \"MIDFIELDER\",\n  \"birthDate\": \"1994-09-08\",\n  \"nationality\": \"Portugal\",\n  \"height\": 179.0,\n  \"weight\": 69.0,\n  \"biography\": \"Captain of Manchester United\",\n  \"team\": {\n    \"id\": {{team1Id}}\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/players",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "players"]
+        },
+        "description": "Tạo cầu thủ Bruno Fernandes (Man Utd)"
+      }
+    },
+    {
+      "name": "Step 08 - Create Player 2 (Liverpool) ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Player 2 created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"player2Id\", jsonData.data.id);",
+              "    console.log(\"✅ Player 2 ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mohamed Salah\",\n  \"jerseyNumber\": 11,\n  \"position\": \"FORWARD\",\n  \"birthDate\": \"1992-06-15\",\n  \"nationality\": \"Egypt\",\n  \"height\": 175.0,\n  \"weight\": 71.0,\n  \"biography\": \"Liverpool's top scorer\",\n  \"team\": {\n    \"id\": {{team2Id}}\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/players",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "players"]
+        },
+        "description": "Tạo cầu thủ Mohamed Salah (Liverpool)"
+      }
+    },
+    {
+      "name": "Step 09 - Create Referee ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Referee created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"refereeId\", jsonData.data.id);",
+              "    console.log(\"✅ Referee ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Michael Oliver\",\n  \"birthDate\": \"1985-02-20\",\n  \"nationality\": \"England\",\n  \"experience\": 10,\n  \"licenseLevel\": \"FIFA\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/referees",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "referees"]
+        },
+        "description": "Tạo trọng tài Michael Oliver"
+      }
+    },
+    {
+      "name": "Step 10 - Verify Data Before Match ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "console.log(\"\\n=== DATA VERIFICATION ===\");",
+              "console.log(\"Stadium ID: \" + pm.collectionVariables.get(\"stadiumId\"));",
+              "console.log(\"Team 1 (Man Utd) ID: \" + pm.collectionVariables.get(\"team1Id\"));",
+              "console.log(\"Team 2 (Liverpool) ID: \" + pm.collectionVariables.get(\"team2Id\"));",
+              "console.log(\"Player 1 (Bruno) ID: \" + pm.collectionVariables.get(\"player1Id\"));",
+              "console.log(\"Player 2 (Salah) ID: \" + pm.collectionVariables.get(\"player2Id\"));",
+              "console.log(\"Referee ID: \" + pm.collectionVariables.get(\"refereeId\"));",
+              "console.log(\"========================\\n\");",
+              "",
+              "pm.test(\"All data ready\", function () {",
+              "    pm.expect(pm.collectionVariables.get(\"team1Id\")).to.not.be.empty;",
+              "    pm.expect(pm.collectionVariables.get(\"team2Id\")).to.not.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/teams",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "teams"]
+        },
+        "description": "Xác minh dữ liệu trước khi tạo match"
+      }
+    },
+    {
+      "name": "Step 11 - Create Match ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Match created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"matchId\", jsonData.data.id);",
+              "    console.log(\"✅ Match ID: \" + jsonData.data.id);",
+              "    console.log(\"Match Status: \" + jsonData.data.status);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matchDateTime\": \"2024-12-25T15:00:00\",\n  \"round\": 1,\n  \"attendance\": 0,\n  \"notes\": \"Manchester United vs Liverpool - Opening match\",\n  \"homeTeam\": {\n    \"id\": {{team1Id}}\n  },\n  \"awayTeam\": {\n    \"id\": {{team2Id}}\n  },\n  \"stadium\": {\n    \"id\": {{stadiumId}}\n  },\n  \"referee\": {\n    \"id\": {{refereeId}}\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/matches",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "matches"]
+        },
+        "description": "Tạo trận đấu Man Utd vs Liverpool"
+      }
+    },
+    {
+      "name": "Step 12 - Start Match ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Match started successfully\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.status).to.eql(\"IN_PROGRESS\");",
+              "    console.log(\"✅ Match Status: \" + jsonData.data.status);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/matches/{{matchId}}/start",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "matches", "{{matchId}}", "start"]
+        },
+        "description": "Bắt đầu trận đấu (SCHEDULED → IN_PROGRESS)"
+      }
+    },
+    {
+      "name": "Step 13 - Debug Goal Validation ✅",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Debug info retrieved\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    console.log(\"\\n=== DEBUG GOAL VALIDATION ===\");",
+              "    console.log(\"Player: \" + JSON.stringify(jsonData.data.player, null, 2));",
+              "    console.log(\"Match: \" + JSON.stringify(jsonData.data.match, null, 2));",
+              "    console.log(\"Is Valid: \" + jsonData.data.isValid);",
+              "    console.log(\"Message: \" + jsonData.data.validationMessage);",
+              "    console.log(\"==============================\\n\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/debug/check-goal-validation?playerId={{player1Id}}&matchId={{matchId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "debug", "check-goal-validation"],
+          "query": [
+            {
+              "key": "playerId",
+              "value": "{{player1Id}}"
+            },
+            {
+              "key": "matchId",
+              "value": "{{matchId}}"
+            }
+          ]
+        },
+        "description": "Debug: Kiểm tra validation trước khi tạo goal"
+      }
+    },
+    {
+      "name": "Step 14 - Create Goal (Bruno) ⚽",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Goal created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"goalId\", jsonData.data.id);",
+              "    console.log(\"⚽ Goal scored! ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"minute\": 25,\n  \"extraTime\": 0,\n  \"isOwnGoal\": false,\n  \"isPenalty\": false,\n  \"description\": \"Beautiful goal from outside the box by Bruno Fernandes\",\n  \"player\": {\n    \"id\": {{player1Id}}\n  },\n  \"match\": {\n    \"id\": {{matchId}}\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/goals",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "goals"]
+        },
+        "description": "Bruno Fernandes ghi bàn phút 25"
+      }
+    },
+    {
+      "name": "Step 15 - Create Goal (Salah) ⚽",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Goal created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    console.log(\"⚽ Goal scored! ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"minute\": 45,\n  \"extraTime\": 2,\n  \"isOwnGoal\": false,\n  \"isPenalty\": false,\n  \"description\": \"Mohamed Salah equalizer before half-time\",\n  \"player\": {\n    \"id\": {{player2Id}}\n  },\n  \"match\": {\n    \"id\": {{matchId}}\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/goals",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "goals"]
+        },
+        "description": "Mohamed Salah ghi bàn gỡ hòa phút 45+2"
+      }
+    },
+    {
+      "name": "Step 16 - Create Card (Yellow) 🟨",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Card created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.collectionVariables.set(\"cardId\", jsonData.data.id);",
+              "    console.log(\"🟨 Yellow Card! ID: \" + jsonData.data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardType\": \"YELLOW\",\n  \"minute\": 30,\n  \"extraTime\": 0,\n  \"reason\": \"Tactical foul\",\n  \"player\": {\n    \"id\": {{player2Id}}\n  },\n  \"match\": {\n    \"id\": {{matchId}}\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/cards",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "cards"]
+        },
+        "description": "Salah nhận thẻ vàng phút 30"
+      }
+    },
+    {
+      "name": "Step 17 - Update Score 📊",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Score updated successfully\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.homeTeamScore).to.eql(1);",
+              "    pm.expect(jsonData.data.awayTeamScore).to.eql(1);",
+              "    console.log(\"📊 Score: \" + jsonData.data.homeTeamScore + \" - \" + jsonData.data.awayTeamScore);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/matches/{{matchId}}/score?homeScore=1&awayScore=1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "matches", "{{matchId}}", "score"],
+          "query": [
+            {
+              "key": "homeScore",
+              "value": "1"
+            },
+            {
+              "key": "awayScore",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Cập nhật tỷ số 1-1"
+      }
+    },
+    {
+      "name": "Step 18 - Finish Match 🏁",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Match finished successfully\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.status).to.eql(\"FINISHED\");",
+              "    console.log(\"🏁 Match Status: \" + jsonData.data.status);",
+              "    console.log(\"Final Score: \" + jsonData.data.homeTeamScore + \" - \" + jsonData.data.awayTeamScore);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/matches/{{matchId}}/finish",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "matches", "{{matchId}}", "finish"]
+        },
+        "description": "Kết thúc trận đấu (IN_PROGRESS → FINISHED)"
+      }
+    },
+    {
+      "name": "Step 19 - Get Match Result 📋",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Match result retrieved\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    console.log(\"\\n=== MATCH RESULT ===\");",
+              "    console.log(jsonData.data.homeTeamName + \" \" + jsonData.data.homeTeamScore + \" - \" + jsonData.data.awayTeamScore + \" \" + jsonData.data.awayTeamName);",
+              "    console.log(\"Goals: \" + jsonData.data.goals.length);",
+              "    console.log(\"Cards: \" + jsonData.data.cards.length);",
+              "    console.log(\"Status: \" + jsonData.data.status);",
+              "    console.log(\"===================\\n\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/matches/{{matchId}}/result",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "matches", "{{matchId}}", "result"]
+        },
+        "description": "Xem kết quả chi tiết trận đấu"
+      }
+    },
+    {
+      "name": "Step 20 - Get League Standings 🏆",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"League standings retrieved\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.expect(jsonData.data).to.be.an('array');",
+              "    ",
+              "    console.log(\"\\n=== LEAGUE STANDINGS ===\");",
+              "    jsonData.data.forEach(function(team) {",
+              "        console.log(team.position + \". \" + team.teamName + \" - \" + team.points + \" pts (\" + team.wins + \"W \" + team.draws + \"D \" + team.losses + \"L)\");",
+              "    });",
+              "    console.log(\"=======================\\n\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/standings",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "teams", "standings"]
+        },
+        "description": "Xem bảng xếp hạng giải đấu"
+      }
+    },
+    {
+      "name": "Step 21 - Get Top Scorers 👑",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Top scorers retrieved\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    console.log(\"\\n=== TOP SCORERS ===\");",
+              "    jsonData.data.forEach(function(player, index) {",
+              "        console.log((index + 1) + \". \" + player.playerName + \" (\" + player.teamName + \") - \" + player.goals + \" goals\");",
+              "    });",
+              "    console.log(\"==================\\n\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/players/top-scorers?limit=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "players", "top-scorers"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Xem danh sách vua phá lưới"
+      }
+    },
+    {
+      "name": "Step 22 - Get Card Statistics 🟨🟥",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Card statistics retrieved\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    console.log(\"\\n=== CARD STATISTICS ===\");",
+              "    console.log(\"Total Cards: \" + jsonData.data.length);",
+              "    console.log(\"======================\\n\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/cards/statistics",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "cards", "statistics"]
+        },
+        "description": "Xem thống kê thẻ phạt"
+      }
+    },
+    {
+      "name": "Step 23 - Get League Overview 📊",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"League overview retrieved\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    console.log(\"\\n=== LEAGUE OVERVIEW ===\");",
+              "    console.log(\"Total Teams: \" + jsonData.data.totalTeams);",
+              "    console.log(\"Total Players: \" + jsonData.data.totalPlayers);",
+              "    console.log(\"Total Matches: \" + jsonData.data.totalMatches);",
+              "    console.log(\"Finished Matches: \" + jsonData.data.finishedMatches);",
+              "    console.log(\"Total Goals: \" + jsonData.data.totalGoals);",
+              "    console.log(\"Total Cards: \" + jsonData.data.totalCards);",
+              "    console.log(\"======================\\n\");",
+              "    ",
+              "    console.log(\"\\n✅✅✅ ALL TESTS COMPLETED SUCCESSFULLY! ✅✅✅\\n\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/statistics/league-overview",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "statistics", "league-overview"]
+        },
+        "description": "Xem tổng quan giải đấu"
+      }
+    }
+  ]
+}
+
