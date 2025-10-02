@@ -76,3 +76,4 @@ public interface CardRepository extends JpaRepository<Card, Long> {
     Long countByTeamIdAndCardType(@Param("teamId") Long teamId, @Param("cardType") CardType cardType);
 }
 
+

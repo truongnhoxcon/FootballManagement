@@ -31,3 +31,4 @@ public interface StatisticsService {
     List<Object[]> getAttendanceStatistics();
 }
 
+

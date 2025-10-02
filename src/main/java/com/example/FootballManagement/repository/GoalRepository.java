@@ -62,3 +62,4 @@ public interface GoalRepository extends JpaRepository<Goal, Long> {
     Long countByTeamId(@Param("teamId") Long teamId);
 }
 
+

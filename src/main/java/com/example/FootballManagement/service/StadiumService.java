@@ -27,3 +27,4 @@ public interface StadiumService {
     boolean canDeleteStadium(Long stadiumId);
 }
 
+

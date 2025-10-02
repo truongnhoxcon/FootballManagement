@@ -52,3 +52,4 @@ public class Goal {
     private Player assistPlayer;
 }
 
+

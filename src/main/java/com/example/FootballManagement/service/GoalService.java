@@ -36,3 +36,4 @@ public interface GoalService {
     boolean canDeleteGoal(Long goalId);
 }
 
+

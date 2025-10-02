@@ -463,3 +463,4 @@ API hỗ trợ CORS với `@CrossOrigin(origins = "*")` cho phép truy cập t�
 - Rate limiting
 - Caching layer
 
+

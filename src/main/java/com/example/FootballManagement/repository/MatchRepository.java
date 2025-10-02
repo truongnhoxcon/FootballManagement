@@ -72,3 +72,4 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
     Long calculateTeamPoints(@Param("teamId") Long teamId);
 }
 
+

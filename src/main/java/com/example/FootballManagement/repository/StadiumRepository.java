@@ -32,3 +32,4 @@ public interface StadiumRepository extends JpaRepository<Stadium, Long> {
     List<Stadium> findAllByOrderByCapacityDesc();
 }
 
+
