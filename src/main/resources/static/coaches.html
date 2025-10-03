@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Quản lý huấn luyện viên - Football Management" />
+    <title>Quản Lý Huấn Luyện Viên - Football Management</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link href="css/coaches.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-trophy-fill me-2 fs-4 text-success"></i>
+                <span class="fw-bold">Football Management</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-house me-1"></i>Trang Chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/teams.html"><i class="bi bi-shield-fill-check me-1"></i>Đội Bóng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/players.html"><i class="bi bi-person me-1"></i>Cầu Thủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/coaches.html"><i class="bi bi-clipboard2-check me-1"></i>HLV</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header-section bg-gradient-green text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="bi bi-clipboard2-check-fill me-3"></i>Quản Lý Huấn Luyện Viên
+                    </h1>
+                    <p class="lead mb-0">Quản lý thông tin và kinh nghiệm của các huấn luyện viên</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#addCoachModal">
+                        <i class="bi bi-plus-circle me-2"></i>Thêm HLV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Search & Filter -->
+            <div class="row mb-4">
+                <div class="col-lg-4 mb-3 mb-lg-0">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Tìm kiếm HLV...">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+                    <select class="form-select form-select-lg" id="filterStatus" onchange="filterCoaches()">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="available">Chưa có đội</option>
+                        <option value="with-team">Đang dẫn dắt</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+                    <input type="number" class="form-control form-control-lg" id="filterExperience" 
+                           placeholder="Kinh nghiệm tối thiểu" min="0" onchange="filterCoaches()">
+                </div>
+                <div class="col-lg-2 text-lg-end">
+                    <button class="btn btn-outline-success btn-lg w-100" onclick="loadCoaches()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-primary">
+                        <div class="stat-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCoaches">0</h3>
+                            <p>Tổng HLV</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-success">
+                        <div class="stat-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="coachesWithTeam">0</h3>
+                            <p>Đang Dẫn Dắt</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-warning">
+                        <div class="stat-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="availableCoaches">0</h3>
+                            <p>Chưa Có Đội</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-info">
+                        <div class="stat-icon">
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avgExperience">0</h3>
+                            <p>TB Kinh Nghiệm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="text-center py-5" style="display: none;">
+                <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 text-muted">Đang tải dữ liệu...</p>
+            </div>
+
+            <!-- Coaches Grid -->
+            <div id="coachesContainer" class="row g-4">
+                <!-- Coaches will be loaded here dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="text-center py-5" style="display: none;">
+                <i class="bi bi-inbox display-1 text-muted"></i>
+                <h3 class="mt-3 text-muted">Không có HLV nào</h3>
+                <p class="text-muted">Hãy thêm HLV đầu tiên của bạn</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Coach Modal -->
+    <div class="modal fade" id="addCoachModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle me-2"></i>Thêm Huấn Luyện Viên Mới
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCoachForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Tên HLV <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="coachName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Ngày Sinh <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control form-control-lg" id="coachBirthDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Quốc Tịch <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="coachNationality" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Kinh Nghiệm (năm) <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-lg" id="coachExperience" min="0" required>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-semibold">Tiểu Sử</label>
+                                <textarea class="form-control form-control-lg" id="coachBiography" rows="4" 
+                                          placeholder="Thông tin về sự nghiệp, thành tích..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-success" onclick="addCoach()">
+                        <i class="bi bi-save me-2"></i>Lưu HLV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Coach Modal -->
+    <div class="modal fade" id="editCoachModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square me-2"></i>Chỉnh Sửa HLV
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editCoachForm">
+                        <input type="hidden" id="editCoachId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Tên HLV <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="editCoachName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Ngày Sinh <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control form-control-lg" id="editCoachBirthDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Quốc Tịch <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="editCoachNationality" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Kinh Nghiệm (năm) <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-lg" id="editCoachExperience" min="0" required>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-semibold">Tiểu Sử</label>
+                                <textarea class="form-control form-control-lg" id="editCoachBiography" rows="4" 
+                                          placeholder="Thông tin về sự nghiệp, thành tích..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary" onclick="updateCoach()">
+                        <i class="bi bi-save me-2"></i>Cập Nhật
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coach Details Modal -->
+    <div class="modal fade" id="coachDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-person-lines-fill me-2"></i>Chi Tiết HLV
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="coachDetailsContent">
+                    <!-- Details will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Football Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/coaches.js"></script>
+</body>
+</html>
+

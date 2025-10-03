@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Hệ thống quản lý giải vô địch bóng đá chuyên nghiệp" />
+        <meta name="author" content="Football Management Team" />
+        <title>Football Management - Quản Lý Giải Vô Địch Bóng Đá</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Bootstrap 5.3 CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- Bootstrap Icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Google Fonts - Poppins -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+        <!-- AOS Animation -->
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+        <!-- Core theme CSS -->
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#page-top">
+                    <i class="bi bi-trophy-fill me-2 fs-4"></i>
+                    <span class="fw-bold">8XBETサッカー経営</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#about">Giới Thiệu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#features">Tính Năng</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#management">Quản Lý</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#stats">Thống Kê</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Liên Hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Hero Section-->
+        <header class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="hero-content">
+                            <span class="badge bg-success-gradient mb-3 px-4 py-2">
+                                <i class="bi bi-star-fill me-2"></i>Hệ Thống Quản Lý Chuyên Nghiệp
+                            </span>
+                            <h1 class="display-3 fw-bold text-white mb-4">
+                                Quản Lý Giải Vô Địch <span class="text-gradient">Bóng Đá</span>
+                            </h1>
+                            <p class="lead text-white-80 mb-5">
+                                Giải pháp toàn diện cho việc quản lý đội bóng, cầu thủ, lịch thi đấu, kết quả trận đấu và thống kê giải đấu. Chuyên nghiệp, dễ sử dụng và hiệu quả!
+                            </p>
+                            <div class="d-flex gap-3 flex-wrap">
+                                <a class="btn btn-success btn-lg px-5 shadow-lg" href="#management">
+                                    <i class="bi bi-rocket-takeoff me-2"></i>Khám Phá Ngay
+                                </a>
+                                <a class="btn btn-outline-light btn-lg px-5" href="#about">
+                                    <i class="bi bi-play-circle me-2"></i>Tìm Hiểu Thêm
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=800&fit=crop" alt="Football" class="img-fluid rounded-4 shadow-2xl">
+                            <div class="floating-card card-1">
+                                <i class="bi bi-people-fill text-success"></i>
+                                <div>
+                                    <h4 class="mb-0">150+</h4>
+                                    <small>Đội Bóng</small>
+                                </div>
+                            </div>
+                            <div class="floating-card card-2">
+                                <i class="bi bi-trophy-fill text-warning"></i>
+                                <div>
+                                    <h4 class="mb-0">500+</h4>
+                                    <small>Trận Đấu</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- About Section-->
+        <section class="py-5 bg-light" id="about">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&h=600&fit=crop" alt="Team" class="img-fluid rounded-4 shadow">
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <span class="badge bg-success mb-3 px-3 py-2">Về Chúng Tôi</span>
+                        <h2 class="display-5 fw-bold mb-4">Mọi Thứ Bạn Cần Để Quản Lý Giải Đấu!</h2>
+                        <p class="lead text-muted mb-4">
+                            Football Management System cung cấp tất cả các công cụ cần thiết để quản lý giải vô địch bóng đá một cách chuyên nghiệp và hiệu quả.
+                        </p>
+                        <div class="row g-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="icon-box bg-success text-white me-3">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Quản Lý Toàn Diện</h5>
+                                        <p class="text-muted small mb-0">Đội bóng, cầu thủ, HLV</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="icon-box bg-success text-white me-3">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Lịch Thi Đấu</h5>
+                                        <p class="text-muted small mb-0">Tạo và quản lý lịch</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="icon-box bg-success text-white me-3">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Thống Kê Chi Tiết</h5>
+                                        <p class="text-muted small mb-0">Báo cáo và phân tích</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="icon-box bg-success text-white me-3">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Bảo Mật Cao</h5>
+                                        <p class="text-muted small mb-0">Dữ liệu an toàn</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Features Section-->
+        <section class="py-5 bg-gradient-green" id="features">
+            <div class="container py-5">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="badge bg-white text-success mb-3 px-3 py-2">Tính Năng</span>
+                    <h2 class="display-5 fw-bold text-white mb-3">Tính Năng Nổi Bật</h2>
+                    <p class="lead text-white-80 mx-auto" style="max-width: 600px;">
+                        Hệ thống cung cấp đầy đủ công cụ để quản lý giải đấu một cách chuyên nghiệp
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-card">
+                            <div class="feature-icon bg-success">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h4 class="mt-4 mb-3">Quản Lý Đội Bóng</h4>
+                            <p class="text-muted">Quản lý thông tin đội bóng, cầu thủ, huấn luyện viên một cách chi tiết và chính xác</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-card">
+                            <div class="feature-icon bg-info">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <h4 class="mt-4 mb-3">Lịch Thi Đấu</h4>
+                            <p class="text-muted">Tạo và quản lý lịch thi đấu, theo dõi trạng thái trận đấu theo thời gian thực</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-card">
+                            <div class="feature-icon bg-warning">
+                                <i class="bi bi-trophy-fill"></i>
+                            </div>
+                            <h4 class="mt-4 mb-3">Thống Kê Chi Tiết</h4>
+                            <p class="text-muted">Bảng xếp hạng, thống kê ghi bàn, thẻ phạt và nhiều báo cáo khác</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-card">
+                            <div class="feature-icon bg-danger">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h4 class="mt-4 mb-3">An Toàn Dữ Liệu</h4>
+                            <p class="text-muted">Hệ thống bảo mật cao với cơ sở dữ liệu SQL Server chuyên nghiệp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Management Section-->
+        <section class="py-5" id="management">
+            <div class="container py-5">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="badge bg-success mb-3 px-3 py-2">Hệ Thống Quản Lý</span>
+                    <h2 class="display-5 fw-bold mb-3">Quản Lý Toàn Diện</h2>
+                    <p class="lead text-muted mx-auto" style="max-width: 600px;">
+                        Truy cập nhanh vào các module quản lý của hệ thống
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                        <a href="/teams.html" class="management-card">
+                            <div class="management-card-inner">
+                                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&h=600&fit=crop" alt="Đội Bóng" class="management-img">
+                                <div class="management-overlay">
+                                    <i class="bi bi-shield-fill-check display-4 mb-3"></i>
+                                    <h4 class="fw-bold">Đội Bóng</h4>
+                                    <p class="mb-3">Quản lý thông tin đội bóng</p>
+                                    <span class="btn btn-light btn-sm">Xem Chi Tiết <i class="bi bi-arrow-right ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                        <a href="/players.html" class="management-card">
+                            <div class="management-card-inner">
+                                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=600&fit=crop" alt="Cầu Thủ" class="management-img">
+                                <div class="management-overlay">
+                                    <i class="bi bi-person-fill display-4 mb-3"></i>
+                                    <h4 class="fw-bold">Cầu Thủ</h4>
+                                    <p class="mb-3">Quản lý thông tin cầu thủ</p>
+                                    <span class="btn btn-light btn-sm">Xem Chi Tiết <i class="bi bi-arrow-right ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                        <a href="/coaches.html" class="management-card">
+                            <div class="management-card-inner">
+                                <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=600&fit=crop" alt="HLV" class="management-img">
+                                <div class="management-overlay">
+                                    <i class="bi bi-clipboard2-check-fill display-4 mb-3"></i>
+                                    <h4 class="fw-bold">Huấn Luyện Viên</h4>
+                                    <p class="mb-3">Quản lý huấn luyện viên</p>
+                                    <span class="btn btn-light btn-sm">Xem Chi Tiết <i class="bi bi-arrow-right ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                        <a href="/matches.html" class="management-card">
+                            <div class="management-card-inner">
+                                <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?w=800&h=600&fit=crop" alt="Trận Đấu" class="management-img">
+                                <div class="management-overlay">
+                                    <i class="bi bi-calendar-event-fill display-4 mb-3"></i>
+                                    <h4 class="fw-bold">Trận Đấu</h4>
+                                    <p class="mb-3">Quản lý lịch thi đấu</p>
+                                    <span class="btn btn-light btn-sm">Xem Chi Tiết <i class="bi bi-arrow-right ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="500">
+                        <a href="/stadiums.html" class="management-card">
+                            <div class="management-card-inner">
+                                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&h=600&fit=crop" alt="Sân Vận Động" class="management-img">
+                                <div class="management-overlay">
+                                    <i class="bi bi-geo-alt-fill display-4 mb-3"></i>
+                                    <h4 class="fw-bold">Sân Vận Động</h4>
+                                    <p class="mb-3">Quản lý sân vận động</p>
+                                    <span class="btn btn-light btn-sm">Xem Chi Tiết <i class="bi bi-arrow-right ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="600">
+                        <a href="/referees.html" class="management-card">
+                            <div class="management-card-inner">
+                                <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=800&h=600&fit=crop" alt="Trọng Tài" class="management-img">
+                                <div class="management-overlay">
+                                    <i class="bi bi-flag-fill display-4 mb-3"></i>
+                                    <h4 class="fw-bold">Trọng Tài</h4>
+                                    <p class="mb-3">Quản lý trọng tài</p>
+                                    <span class="btn btn-light btn-sm">Xem Chi Tiết <i class="bi bi-arrow-right ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Stats Section -->
+        <section class="py-5 bg-dark text-white" id="stats">
+            <div class="container py-5">
+                <div class="row g-4 text-center">
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="stat-box">
+                            <i class="bi bi-shield-fill-check display-3 text-success mb-3"></i>
+                            <h3 class="display-4 fw-bold mb-0">150+</h3>
+                            <p class="text-white-80 mb-0">Đội Bóng</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="stat-box">
+                            <i class="bi bi-people-fill display-3 text-info mb-3"></i>
+                            <h3 class="display-4 fw-bold mb-0">2000+</h3>
+                            <p class="text-white-80 mb-0">Cầu Thủ</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="stat-box">
+                            <i class="bi bi-calendar-event-fill display-3 text-warning mb-3"></i>
+                            <h3 class="display-4 fw-bold mb-0">500+</h3>
+                            <p class="text-white-80 mb-0">Trận Đấu</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="stat-box">
+                            <i class="bi bi-trophy-fill display-3 text-danger mb-3"></i>
+                            <h3 class="display-4 fw-bold mb-0">50+</h3>
+                            <p class="text-white-80 mb-0">Giải Đấu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-5" data-aos="fade-up">
+                    <h3 class="mb-3">Truy Cập API Documentation</h3>
+                    <a class="btn btn-success btn-lg px-5 shadow" href="/api/teams">
+                        <i class="bi bi-code-slash me-2"></i>Xem API Ngay!
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section-->
+        <section class="py-5 bg-light" id="contact">
+            <div class="container py-5">
+                <div class="row">
+                    <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                        <span class="badge bg-success mb-3 px-3 py-2">Liên Hệ</span>
+                        <h2 class="display-5 fw-bold mb-4">Liên Hệ Với Chúng Tôi!</h2>
+                        <p class="lead text-muted mb-5">
+                            Bạn cần hỗ trợ về hệ thống quản lý giải đấu? Gửi tin nhắn cho chúng tôi và chúng tôi sẽ phản hồi trong thời gian sớm nhất!
+                        </p>
+                        <div class="contact-info">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="icon-box bg-success text-white me-3">
+                                    <i class="bi bi-envelope-fill"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">Email</h6>
+                                    <p class="mb-0 text-muted">contact@footballmanagement.vn</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="icon-box bg-success text-white me-3">
+                                    <i class="bi bi-telephone-fill"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">Điện Thoại</h6>
+                                    <p class="mb-0 text-muted">+84 (123) 456-7890</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box bg-success text-white me-3">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">Địa Chỉ</h6>
+                                    <p class="mb-0 text-muted">Hà Nội, Việt Nam</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <div class="contact-form-wrapper">
+                            <form id="contactForm">
+                                <div class="mb-4">
+                                    <label for="name" class="form-label fw-semibold">Họ và Tên</label>
+                                    <input class="form-control form-control-lg" id="name" type="text" placeholder="Nguyễn Văn A" />
+                                </div>
+                                <div class="mb-4">
+                                    <label for="email" class="form-label fw-semibold">Địa Chỉ Email</label>
+                                    <input class="form-control form-control-lg" id="email" type="email" placeholder="email@example.com" />
+                                </div>
+                                <div class="mb-4">
+                                    <label for="phone" class="form-label fw-semibold">Số Điện Thoại</label>
+                                    <input class="form-control form-control-lg" id="phone" type="tel" placeholder="0123 456 789" />
+                                </div>
+                                <div class="mb-4">
+                                    <label for="message" class="form-label fw-semibold">Nội Dung</label>
+                                    <textarea class="form-control form-control-lg" id="message" rows="5" placeholder="Nội dung tin nhắn..."></textarea>
+                                </div>
+                                <div class="alert alert-success d-none" id="submitSuccessMessage">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    <strong>Gửi tin nhắn thành công!</strong> Cảm ơn bạn đã liên hệ.
+                                </div>
+                                <div class="alert alert-danger d-none" id="submitErrorMessage">
+                                    <i class="bi bi-x-circle-fill me-2"></i>
+                                    Lỗi khi gửi tin nhắn!
+                                </div>
+                                <button class="btn btn-success btn-lg w-100" id="submitButton" type="submit">
+                                    <i class="bi bi-send-fill me-2"></i>Gửi Tin Nhắn
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer-->
+        <footer class="footer bg-dark text-white py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4 mb-4 mb-lg-0">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-trophy-fill text-success me-2"></i>Football Management
+                        </h5>
+                        <p class="text-white-80 mb-4">
+                            Hệ thống quản lý giải vô địch bóng đá chuyên nghiệp, hiện đại và dễ sử dụng.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-5"></i></a>
+                            <a href="#" class="text-white me-3"><i class="bi bi-twitter fs-5"></i></a>
+                            <a href="#" class="text-white me-3"><i class="bi bi-instagram fs-5"></i></a>
+                            <a href="#" class="text-white"><i class="bi bi-youtube fs-5"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                        <h6 class="fw-bold mb-3">Liên Kết</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#about" class="text-white-80 text-decoration-none">Giới Thiệu</a></li>
+                            <li class="mb-2"><a href="#features" class="text-white-80 text-decoration-none">Tính Năng</a></li>
+                            <li class="mb-2"><a href="#management" class="text-white-80 text-decoration-none">Quản Lý</a></li>
+                            <li class="mb-2"><a href="#contact" class="text-white-80 text-decoration-none">Liên Hệ</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-4 mb-4 mb-lg-0">
+                        <h6 class="fw-bold mb-3">Quản Lý</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="/api/teams" class="text-white-80 text-decoration-none">Đội Bóng</a></li>
+                            <li class="mb-2"><a href="/api/players" class="text-white-80 text-decoration-none">Cầu Thủ</a></li>
+                            <li class="mb-2"><a href="/api/matches" class="text-white-80 text-decoration-none">Trận Đấu</a></li>
+                            <li class="mb-2"><a href="/api/statistics/standings" class="text-white-80 text-decoration-none">Thống Kê</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-4">
+                        <h6 class="fw-bold mb-3">Liên Hệ</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2 text-white-80"><i class="bi bi-envelope me-2"></i>contact@footballmanagement.vn</li>
+                            <li class="mb-2 text-white-80"><i class="bi bi-telephone me-2"></i>+84 (123) 456-7890</li>
+                            <li class="text-white-80"><i class="bi bi-geo-alt me-2"></i>Hà Nội, Việt Nam</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="my-4 bg-white opacity-25">
+                <div class="text-center text-white-80">
+                    <p class="mb-0">&copy; 2025 Football Management System. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scroll to Top Button -->
+        <button class="scroll-top" id="scrollTop">
+            <i class="bi bi-arrow-up"></i>
+        </button>
+
+        <!-- Bootstrap 5.3 JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- AOS Animation -->
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+    </body>
+</html>
+

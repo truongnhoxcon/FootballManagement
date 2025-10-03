@@ -1,0 +1,401 @@
+/* Coaches Page Styles */
+:root {
+  --primary-green: #22c55e;
+  --dark-green: #16a34a;
+  --darker-green: #15803d;
+  --coach-primary: #0891b2;
+  --coach-secondary: #0e7490;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.bg-gradient-green {
+  background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+}
+
+.navbar-dark .nav-link.active {
+  color: var(--primary-green) !important;
+  font-weight: 600;
+}
+
+.header-section {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Quick Stats Cards */
+.stat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon i {
+  font-size: 2rem;
+  color: white;
+}
+
+.stat-content h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.stat-content p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+/* Coach Card */
+.coach-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  height: 100%;
+}
+
+.coach-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(34, 197, 94, 0.15);
+  border-color: var(--primary-green);
+}
+
+.coach-card-header {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(135deg, var(--coach-primary), var(--coach-secondary));
+  color: white;
+}
+
+.coach-avatar {
+  width: 100px;
+  height: 100px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.coach-avatar i {
+  font-size: 3rem;
+  color: var(--coach-primary);
+}
+
+.experience-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--coach-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.coach-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.coach-nationality {
+  opacity: 0.9;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.coach-card-body {
+  padding: 1.5rem;
+}
+
+.coach-info-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.coach-info-item:hover {
+  background: #e9ecef;
+  transform: translateX(5px);
+}
+
+.coach-info-item i {
+  font-size: 1.25rem;
+  color: var(--primary-green);
+  width: 30px;
+  flex-shrink: 0;
+}
+
+.coach-info-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.coach-info-value {
+  font-weight: 600;
+  color: #212529;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.status-badge.available {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.with-team {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.coach-biography {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: #6c757d;
+  line-height: 1.6;
+  max-height: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.coach-card-footer {
+  padding: 1rem 1.5rem;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-coach-action {
+  flex: 1;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.btn-coach-action:hover {
+  transform: translateY(-2px);
+}
+
+/* Search & Filter */
+.input-group-lg .form-control,
+.input-group-lg .input-group-text,
+.form-select-lg {
+  border-radius: 15px;
+  border: 2px solid #e5e7eb;
+}
+
+.input-group-lg .form-control {
+  border-left: none;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+.input-group-lg .input-group-text {
+  border-right: none;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.input-group-lg .form-control:focus,
+.form-select-lg:focus {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 0.25rem rgba(34, 197, 94, 0.15);
+}
+
+/* Modals */
+.modal-content {
+  border-radius: 20px;
+  border: none;
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: none;
+  padding: 1.5rem 2rem;
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.modal-footer {
+  border-top: 1px solid #e9ecef;
+  padding: 1.5rem 2rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+  outline: none;
+}
+
+.form-label {
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Coach Details Modal */
+.detail-item {
+  display: flex;
+  align-items: start;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.detail-item i {
+  font-size: 1.5rem;
+  color: var(--primary-green);
+  width: 40px;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.detail-content h6 {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.25rem;
+}
+
+.detail-content p {
+  margin: 0;
+  color: #6b7280;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.btn-lg {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  border: none;
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, var(--dark-green), var(--darker-green));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(34, 197, 94, 0.3);
+}
+
+/* Loading & Empty States */
+#loadingSpinner,
+#emptyState {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .coach-card-footer {
+    flex-direction: column;
+  }
+  
+  .btn-coach-action {
+    width: 100%;
+  }
+  
+  .header-section h1 {
+    font-size: 2rem;
+  }
+  
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .experience-badge {
+    position: static;
+    display: inline-block;
+    margin-top: 1rem;
+  }
+}
+

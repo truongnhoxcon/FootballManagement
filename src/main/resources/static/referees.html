@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Quản lý trọng tài - Football Management" />
+    <title>Quản Lý Trọng Tài - Football Management</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link href="css/referees.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-trophy-fill me-2 fs-4 text-success"></i>
+                <span class="fw-bold">Football Management</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-house me-1"></i>Trang Chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/teams.html"><i class="bi bi-shield-fill-check me-1"></i>Đội Bóng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/matches.html"><i class="bi bi-calendar-event me-1"></i>Trận Đấu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/referees.html"><i class="bi bi-flag me-1"></i>Trọng Tài</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header-section bg-gradient-green text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="bi bi-flag-fill me-3"></i>Quản Lý Trọng Tài
+                    </h1>
+                    <p class="lead mb-0">Quản lý thông tin và lịch sử điều hành trận đấu của trọng tài</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#addRefereeModal">
+                        <i class="bi bi-plus-circle me-2"></i>Thêm Trọng Tài
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Search & Filter -->
+            <div class="row mb-4">
+                <div class="col-lg-4 mb-3 mb-lg-0">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Tìm kiếm trọng tài...">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+                    <select class="form-select form-select-lg" id="filterLicense" onchange="filterReferees()">
+                        <option value="">Tất cả cấp bằng</option>
+                        <option value="FIFA">FIFA</option>
+                        <option value="AFC">AFC</option>
+                        <option value="National">Quốc gia</option>
+                        <option value="Regional">Khu vực</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+                    <input type="number" class="form-control form-control-lg" id="filterExperience" 
+                           placeholder="Kinh nghiệm tối thiểu" min="0" onchange="filterReferees()">
+                </div>
+                <div class="col-lg-2 text-lg-end">
+                    <button class="btn btn-outline-success btn-lg w-100" onclick="loadReferees()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-primary">
+                        <div class="stat-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalReferees">0</h3>
+                            <p>Tổng Trọng Tài</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-success">
+                        <div class="stat-icon">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="mostActiveReferee">-</h3>
+                            <p>Trọng Tài Năng Động</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-warning">
+                        <div class="stat-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="refereesWithoutMatches">0</h3>
+                            <p>Chưa Có Trận</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-info">
+                        <div class="stat-icon">
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avgExperience">0</h3>
+                            <p>TB Kinh Nghiệm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="text-center py-5" style="display: none;">
+                <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 text-muted">Đang tải dữ liệu...</p>
+            </div>
+
+            <!-- Referees Grid -->
+            <div id="refereesContainer" class="row g-4">
+                <!-- Referees will be loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="text-center py-5" style="display: none;">
+                <i class="bi bi-inbox display-1 text-muted"></i>
+                <h3 class="mt-3 text-muted">Không có trọng tài nào</h3>
+                <p class="text-muted">Hãy thêm trọng tài đầu tiên</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Referee Modal -->
+    <div class="modal fade" id="addRefereeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle me-2"></i>Thêm Trọng Tài
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addRefereeForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Tên Trọng Tài <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="refereeName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Ngày Sinh <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control form-control-lg" id="refereeBirthDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Quốc Tịch <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="refereeNationality" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Kinh Nghiệm (năm) <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-lg" id="refereeExperience" min="0" required>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-semibold">Cấp Bằng <span class="text-danger">*</span></label>
+                                <select class="form-select form-select-lg" id="refereeLicenseLevel" required>
+                                    <option value="">-- Chọn cấp bằng --</option>
+                                    <option value="FIFA">FIFA (Quốc tế)</option>
+                                    <option value="AFC">AFC (Châu lục)</option>
+                                    <option value="National">Quốc gia</option>
+                                    <option value="Regional">Khu vực</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-success" onclick="addReferee()">
+                        <i class="bi bi-save me-2"></i>Lưu Trọng Tài
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Referee Modal -->
+    <div class="modal fade" id="editRefereeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square me-2"></i>Chỉnh Sửa Trọng Tài
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editRefereeForm">
+                        <input type="hidden" id="editRefereeId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Tên Trọng Tài <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="editRefereeName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Ngày Sinh <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control form-control-lg" id="editRefereeBirthDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Quốc Tịch <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="editRefereeNationality" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Kinh Nghiệm (năm) <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-lg" id="editRefereeExperience" min="0" required>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-semibold">Cấp Bằng <span class="text-danger">*</span></label>
+                                <select class="form-select form-select-lg" id="editRefereeLicenseLevel" required>
+                                    <option value="">-- Chọn cấp bằng --</option>
+                                    <option value="FIFA">FIFA (Quốc tế)</option>
+                                    <option value="AFC">AFC (Châu lục)</option>
+                                    <option value="National">Quốc gia</option>
+                                    <option value="Regional">Khu vực</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary" onclick="updateReferee()">
+                        <i class="bi bi-save me-2"></i>Cập Nhật
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Football Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/referees.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Quản lý sân vận động - Football Management" />
+    <title>Quản Lý Sân Vận Động - Football Management</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link href="css/stadiums.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-trophy-fill me-2 fs-4 text-success"></i>
+                <span class="fw-bold">Football Management</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-house me-1"></i>Trang Chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/teams.html"><i class="bi bi-shield-fill-check me-1"></i>Đội Bóng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/stadiums.html"><i class="bi bi-geo-alt me-1"></i>Sân Vận Động</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/matches.html"><i class="bi bi-calendar-event me-1"></i>Trận Đấu</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header-section bg-gradient-green text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="bi bi-geo-alt-fill me-3"></i>Quản Lý Sân Vận Động
+                    </h1>
+                    <p class="lead mb-0">Quản lý thông tin các sân vận động tổ chức giải đấu</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#addStadiumModal">
+                        <i class="bi bi-plus-circle me-2"></i>Thêm Sân
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Search & Filter -->
+            <div class="row mb-4">
+                <div class="col-lg-4 mb-3 mb-lg-0">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Tìm kiếm sân...">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+                    <select class="form-select form-select-lg" id="filterCapacity" onchange="filterByCapacity()">
+                        <option value="">Tất cả sức chứa</option>
+                        <option value="0-20000">Dưới 20,000</option>
+                        <option value="20000-40000">20,000 - 40,000</option>
+                        <option value="40000-60000">40,000 - 60,000</option>
+                        <option value="60000-999999">Trên 60,000</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+                    <button class="btn btn-outline-primary btn-lg w-100" onclick="sortByCapacity()">
+                        <i class="bi bi-sort-numeric-down me-1"></i>Xếp theo sức chứa
+                    </button>
+                </div>
+                <div class="col-lg-2 text-lg-end">
+                    <button class="btn btn-outline-success btn-lg w-100" onclick="loadStadiums()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-primary">
+                        <div class="stat-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalStadiums">0</h3>
+                            <p>Tổng Sân</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-success">
+                        <div class="stat-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCapacity">0</h3>
+                            <p>Tổng Sức Chứa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-warning">
+                        <div class="stat-icon">
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="largestStadium">-</h3>
+                            <p>Sân Lớn Nhất</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card bg-info">
+                        <div class="stat-icon">
+                            <i class="bi bi-geo-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCities">0</h3>
+                            <p>Thành Phố</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="text-center py-5" style="display: none;">
+                <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 text-muted">Đang tải dữ liệu...</p>
+            </div>
+
+            <!-- Stadiums Grid -->
+            <div id="stadiumsContainer" class="row g-4">
+                <!-- Stadiums will be loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="text-center py-5" style="display: none;">
+                <i class="bi bi-inbox display-1 text-muted"></i>
+                <h3 class="mt-3 text-muted">Không có sân vận động nào</h3>
+                <p class="text-muted">Hãy thêm sân vận động đầu tiên</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Stadium Modal -->
+    <div class="modal fade" id="addStadiumModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle me-2"></i>Thêm Sân Vận Động
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addStadiumForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Tên Sân <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="stadiumName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Thành Phố <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="stadiumCity" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Sức Chứa <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-lg" id="stadiumCapacity" min="1000" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Quốc Gia</label>
+                                <input type="text" class="form-control form-control-lg" id="stadiumCountry">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-semibold">Địa Chỉ</label>
+                                <textarea class="form-control form-control-lg" id="stadiumAddress" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-success" onclick="addStadium()">
+                        <i class="bi bi-save me-2"></i>Lưu Sân
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Stadium Modal -->
+    <div class="modal fade" id="editStadiumModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square me-2"></i>Chỉnh Sửa Sân
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editStadiumForm">
+                        <input type="hidden" id="editStadiumId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Tên Sân <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="editStadiumName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Thành Phố <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="editStadiumCity" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Sức Chứa <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-lg" id="editStadiumCapacity" min="1000" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Quốc Gia</label>
+                                <input type="text" class="form-control form-control-lg" id="editStadiumCountry">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-semibold">Địa Chỉ</label>
+                                <textarea class="form-control form-control-lg" id="editStadiumAddress" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary" onclick="updateStadium()">
+                        <i class="bi bi-save me-2"></i>Cập Nhật
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Football Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/stadiums.js"></script>
+</body>
+</html>
+
