@@ -14,6 +14,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <!-- Custom CSS -->
     <link href="css/stadiums.css" rel="stylesheet" />
+    <!-- Favicon to avoid /favicon.ico 500 -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🏟️</text></svg>">
 </head>
 <body>
     <!-- Navigation-->
@@ -186,8 +188,8 @@
                                 <input type="text" class="form-control form-control-lg" id="stadiumName" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-semibold">Thành Phố <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control form-control-lg" id="stadiumCity" required>
+                                <label class="form-label fw-semibold">Thành Phố</label>
+                                <input type="text" class="form-control form-control-lg" id="stadiumCity">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label fw-semibold">Sức Chứa <span class="text-danger">*</span></label>
@@ -198,8 +200,8 @@
                                 <input type="text" class="form-control form-control-lg" id="stadiumCountry">
                             </div>
                             <div class="col-12 mb-3">
-                                <label class="form-label fw-semibold">Địa Chỉ</label>
-                                <textarea class="form-control form-control-lg" id="stadiumAddress" rows="2"></textarea>
+                                <label class="form-label fw-semibold">Địa Chỉ <span class="text-danger">*</span></label>
+                                <textarea class="form-control form-control-lg" id="stadiumAddress" rows="2" required></textarea>
                             </div>
                         </div>
                     </form>
@@ -233,8 +235,8 @@
                                 <input type="text" class="form-control form-control-lg" id="editStadiumName" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-semibold">Thành Phố <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control form-control-lg" id="editStadiumCity" required>
+                                <label class="form-label fw-semibold">Thành Phố</label>
+                                <input type="text" class="form-control form-control-lg" id="editStadiumCity">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label fw-semibold">Sức Chứa <span class="text-danger">*</span></label>
@@ -245,8 +247,8 @@
                                 <input type="text" class="form-control form-control-lg" id="editStadiumCountry">
                             </div>
                             <div class="col-12 mb-3">
-                                <label class="form-label fw-semibold">Địa Chỉ</label>
-                                <textarea class="form-control form-control-lg" id="editStadiumAddress" rows="2"></textarea>
+                                <label class="form-label fw-semibold">Địa Chỉ <span class="text-danger">*</span></label>
+                                <textarea class="form-control form-control-lg" id="editStadiumAddress" rows="2" required></textarea>
                             </div>
                         </div>
                     </form>

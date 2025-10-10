@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     loadStadiums();
     loadCoaches();
     setupSearchListener();
+    loadStandings();
 });
 
 // Load all teams
@@ -50,26 +51,26 @@ function displayTeams(teams) {
                         <i class="bi bi-shield-fill-check"></i>
                     </div>
                     <h3 class="team-name">${escapeHtml(team.name)}</h3>
-                    <p class="team-city mb-0">
-                        <i class="bi bi-geo-alt-fill me-1"></i>${escapeHtml(team.city || 'N/A')}
-                    </p>
+                    ${team.homeStadium ? `<p class="team-city mb-0">
+                        <i class="bi bi-geo-alt-fill me-1"></i>${escapeHtml(team.homeStadium.city || 'N/A')}
+                    </p>` : ''}
                 </div>
                 <div class="team-card-body">
-                    ${team.foundedYear ? `
+                    ${team.foundedDate ? `
                         <div class="team-info-item">
                             <i class="bi bi-calendar3 me-2"></i>
                             <div class="flex-grow-1">
                                 <div class="team-info-label">Năm thành lập</div>
-                                <div class="team-info-value">${team.foundedYear}</div>
+                                <div class="team-info-value">${String(team.foundedDate).substring(0,4)}</div>
                             </div>
                         </div>
                     ` : ''}
-                    ${team.stadium ? `
+                    ${team.homeStadium ? `
                         <div class="team-info-item">
                             <i class="bi bi-building me-2"></i>
                             <div class="flex-grow-1">
                                 <div class="team-info-label">Sân nhà</div>
-                                <div class="team-info-value">${escapeHtml(team.stadium.name)}</div>
+                                <div class="team-info-value">${escapeHtml(team.homeStadium.name)}</div>
                             </div>
                         </div>
                     ` : ''}
@@ -116,16 +117,19 @@ async function addTeam() {
     const stadiumId = document.getElementById('teamStadiumId').value;
     const coachId = document.getElementById('teamCoachId').value;
     
-    if (!name || !city) {
-        showError('Vui lòng điền đầy đủ thông tin bắt buộc');
+    if (!name) {
+        showError('Vui lòng nhập tên đội');
+        return;
+    }
+    if (!stadiumId) {
+        showError('Vui lòng chọn sân nhà');
         return;
     }
     
     const teamData = {
         name: name,
-        city: city,
-        foundedYear: foundedYear ? parseInt(foundedYear) : null,
-        stadium: stadiumId ? { id: parseInt(stadiumId) } : null,
+        foundedDate: foundedYear ? `${parseInt(foundedYear)}-01-01` : null,
+        homeStadium: { id: parseInt(stadiumId) },
         coach: coachId ? { id: parseInt(coachId) } : null
     };
     
@@ -165,8 +169,8 @@ async function editTeam(teamId) {
             document.getElementById('editTeamId').value = team.id;
             document.getElementById('editTeamName').value = team.name;
             document.getElementById('editTeamCity').value = team.city || '';
-            document.getElementById('editTeamFoundedYear').value = team.foundedYear || '';
-            document.getElementById('editTeamStadiumId').value = team.stadium ? team.stadium.id : '';
+            document.getElementById('editTeamFoundedYear').value = team.foundedDate ? String(team.foundedDate).substring(0,4) : '';
+            document.getElementById('editTeamStadiumId').value = team.homeStadium ? team.homeStadium.id : '';
             document.getElementById('editTeamCoachId').value = team.coach ? team.coach.id : '';
             
             new bootstrap.Modal(document.getElementById('editTeamModal')).show();
@@ -186,16 +190,19 @@ async function updateTeam() {
     const stadiumId = document.getElementById('editTeamStadiumId').value;
     const coachId = document.getElementById('editTeamCoachId').value;
     
-    if (!name || !city) {
-        showError('Vui lòng điền đầy đủ thông tin bắt buộc');
+    if (!name) {
+        showError('Vui lòng nhập tên đội');
+        return;
+    }
+    if (!stadiumId) {
+        showError('Vui lòng chọn sân nhà');
         return;
     }
     
     const teamData = {
         name: name,
-        city: city,
-        foundedYear: foundedYear ? parseInt(foundedYear) : null,
-        stadium: stadiumId ? { id: parseInt(stadiumId) } : null,
+        foundedDate: foundedYear ? `${parseInt(foundedYear)}-01-01` : null,
+        homeStadium: { id: parseInt(stadiumId) },
         coach: coachId ? { id: parseInt(coachId) } : null
     };
     
@@ -256,6 +263,107 @@ function viewTeamDetails(teamId) {
 // View standings
 function viewStandings() {
     window.location.href = `/standings.html`;
+}
+
+// Open standings modal and load data from StatisticsController
+async function showStandings() {
+    const body = document.getElementById('standingsBody');
+    if (body) {
+        body.innerHTML = '<tr><td colspan="10" class="text-center text-muted">Đang tải...</td></tr>';
+    }
+    try {
+        const res = await fetch('/api/statistics/league-table', { headers: { 'Cache-Control': 'no-cache' } });
+        const data = await res.json();
+        if (data.success && Array.isArray(data.data) && body) {
+            if (data.data.length === 0) {
+                body.innerHTML = '<tr><td colspan="10" class="text-center text-muted">Chưa có dữ liệu</td></tr>';
+            } else {
+                const sorted = data.data
+                    .map(r => ({
+                        ...r,
+                        points: (r.points != null) ? r.points : ((r.wins||0)*3 + (r.draws||0)),
+                        gd: (r.goalDifference != null) ? r.goalDifference : ((r.goalsFor||0) - (r.goalsAgainst||0))
+                    }))
+                    .sort((a,b) => {
+                        if (b.points !== a.points) return b.points - a.points;
+                        if ((b.gd||0) !== (a.gd||0)) return (b.gd||0) - (a.gd||0);
+                        if ((b.goalsFor||0) !== (a.goalsFor||0)) return (b.goalsFor||0) - (a.goalsFor||0);
+                        // final tie-breaker: teamName asc to keep deterministic order
+                        return (a.teamName||'').localeCompare(b.teamName||'');
+                    })
+                const rows = sorted
+                    .map((r, idx) => `
+                        <tr>
+                            <td>${idx+1}</td>
+                            <td>${escapeHtml(r.teamName || '')}</td>
+                            <td>${r.matchesPlayed ?? 0}</td>
+                            <td>${r.wins ?? 0}</td>
+                            <td>${r.draws ?? 0}</td>
+                            <td>${r.losses ?? 0}</td>
+                            <td>${r.goalsFor ?? 0}</td>
+                            <td>${r.goalsAgainst ?? 0}</td>
+                            <td>${r.gd}</td>
+                            <td><strong>${r.points}</strong></td>
+                        </tr>
+                    `).join('');
+                body.innerHTML = rows;
+            }
+        } else if (body) {
+            body.innerHTML = '<tr><td colspan="10" class="text-center text-danger">Không tải được BXH</td></tr>';
+        }
+    } catch (e) {
+        if (body) body.innerHTML = '<tr><td colspan="10" class="text-center text-danger">Lỗi tải BXH</td></tr>';
+    }
+
+    const modalEl = document.getElementById('standingsModal');
+    if (modalEl) new bootstrap.Modal(modalEl).show();
+}
+// Load standings from StatisticsController
+async function loadStandings() {
+    const body = document.getElementById('standingsBody');
+    if (!body) return;
+    body.innerHTML = '<tr><td colspan="10" class="text-center text-muted">Đang tải...</td></tr>';
+    try {
+        const res = await fetch('/api/statistics/league-table', { headers: { 'Cache-Control': 'no-cache' } });
+        const data = await res.json();
+        if (data.success && Array.isArray(data.data)) {
+            if (data.data.length === 0) {
+                body.innerHTML = '<tr><td colspan="10" class="text-center text-muted">Chưa có dữ liệu</td></tr>';
+                return;
+            }
+            const rows = data.data.map(r => {
+                const points = (r.points != null) ? r.points : ((r.wins||0)*3 + (r.draws||0));
+                const gd = (r.goalDifference != null) ? r.goalDifference : ((r.goalsFor||0) - (r.goalsAgainst||0));
+                return { ...r, points, gd };
+            })
+            .sort((a,b) => {
+                if (b.points !== a.points) return b.points - a.points;
+                if ((b.gd||0) !== (a.gd||0)) return (b.gd||0) - (a.gd||0);
+                if ((b.goalsFor||0) !== (a.goalsFor||0)) return (b.goalsFor||0) - (a.goalsFor||0);
+                return (a.position||999) - (b.position||999);
+            })
+            .map((r, idx) => `
+                <tr>
+                    <td>${r.position ?? (idx+1)}</td>
+                    <td>${escapeHtml(r.teamName || '')}</td>
+                    <td>${r.matchesPlayed ?? 0}</td>
+                    <td>${r.wins ?? 0}</td>
+                    <td>${r.draws ?? 0}</td>
+                    <td>${r.losses ?? 0}</td>
+                    <td>${r.goalsFor ?? 0}</td>
+                    <td>${r.goalsAgainst ?? 0}</td>
+                    <td>${r.gd}</td>
+                    <td><strong>${r.points}</strong></td>
+                </tr>
+            `).join('');
+            body.innerHTML = rows;
+        } else {
+            body.innerHTML = '<tr><td colspan="10" class="text-center text-danger">Không tải được BXH</td></tr>';
+        }
+    } catch (e) {
+        console.error('Error loading standings:', e);
+        body.innerHTML = '<tr><td colspan="10" class="text-center text-danger">Lỗi tải BXH</td></tr>';
+    }
 }
 
 // Load stadiums for select dropdown

@@ -85,12 +85,12 @@ function displayPlayers(players) {
                             </div>
                         </div>
                     ` : ''}
-                    ${player.dateOfBirth ? `
+                    ${player.birthDate ? `
                         <div class="player-info-item">
                             <i class="bi bi-calendar3 me-2"></i>
                             <div class="flex-grow-1">
                                 <div class="player-info-label">Ngày sinh</div>
-                                <div class="player-info-value">${formatDate(player.dateOfBirth)} (${calculateAge(player.dateOfBirth)} tuổi)</div>
+                                <div class="player-info-value">${formatDate(player.birthDate)} (${calculateAge(player.birthDate)} tuổi)</div>
                             </div>
                         </div>
                     ` : ''}
@@ -168,16 +168,16 @@ async function addPlayer() {
     const jerseyNumber = document.getElementById('playerJerseyNumber').value;
     const teamId = document.getElementById('playerTeamId').value;
     
-    if (!name || !dateOfBirth || !nationality || !position || !jerseyNumber || !teamId) {
+    if (!name || !dateOfBirth || !position || !jerseyNumber || !teamId) {
         showError('Vui lòng điền đầy đủ thông tin bắt buộc');
         return;
     }
     
     const playerData = {
         name: name,
-        dateOfBirth: dateOfBirth,
-        nationality: nationality,
-        height: height ? parseInt(height) : null,
+        birthDate: dateOfBirth,
+        nationality: nationality || null,
+        height: height ? parseFloat(height) : null,
         weight: weight ? parseFloat(weight) : null,
         position: position,
         jerseyNumber: parseInt(jerseyNumber),
@@ -220,7 +220,7 @@ async function editPlayer(playerId) {
             const player = data.data;
             document.getElementById('editPlayerId').value = player.id;
             document.getElementById('editPlayerName').value = player.name;
-            document.getElementById('editPlayerDateOfBirth').value = player.dateOfBirth || '';
+            document.getElementById('editPlayerDateOfBirth').value = player.birthDate || '';
             document.getElementById('editPlayerNationality').value = player.nationality || '';
             document.getElementById('editPlayerHeight').value = player.height || '';
             document.getElementById('editPlayerWeight').value = player.weight || '';
@@ -248,16 +248,16 @@ async function updatePlayer() {
     const jerseyNumber = document.getElementById('editPlayerJerseyNumber').value;
     const teamId = document.getElementById('editPlayerTeamId').value;
     
-    if (!name || !dateOfBirth || !nationality || !position || !jerseyNumber || !teamId) {
+    if (!name || !dateOfBirth || !position || !jerseyNumber || !teamId) {
         showError('Vui lòng điền đầy đủ thông tin bắt buộc');
         return;
     }
     
     const playerData = {
         name: name,
-        dateOfBirth: dateOfBirth,
-        nationality: nationality,
-        height: height ? parseInt(height) : null,
+        birthDate: dateOfBirth,
+        nationality: nationality || null,
+        height: height ? parseFloat(height) : null,
         weight: weight ? parseFloat(weight) : null,
         position: position,
         jerseyNumber: parseInt(jerseyNumber),

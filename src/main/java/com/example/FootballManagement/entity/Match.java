@@ -1,6 +1,7 @@
 package com.example.FootballManagement.entity;
 
 import com.example.FootballManagement.enums.MatchStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -78,6 +79,7 @@ public class Match {
         joinColumns = @JoinColumn(name = "match_id"),
         inverseJoinColumns = @JoinColumn(name = "player_id")
     )
+    @JsonIgnore
     private List<Player> homeTeamPlayers;
 
     // Danh sách cầu thủ ra sân của đội khách
@@ -87,14 +89,17 @@ public class Match {
         joinColumns = @JoinColumn(name = "match_id"),
         inverseJoinColumns = @JoinColumn(name = "player_id")
     )
+    @JsonIgnore
     private List<Player> awayTeamPlayers;
 
     // Danh sách bàn thắng trong trận đấu
     @OneToMany(mappedBy = "match", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Goal> goals;
 
     // Danh sách thẻ phạt trong trận đấu
     @OneToMany(mappedBy = "match", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Card> cards;
 }
 

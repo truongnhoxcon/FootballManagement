@@ -2,12 +2,16 @@ package com.example.FootballManagement.service.impl;
 
 import com.example.FootballManagement.dto.PlayerStatisticsDto;
 import com.example.FootballManagement.dto.TeamStandingDto;
+import com.example.FootballManagement.entity.Match;
+import com.example.FootballManagement.entity.Team;
 import com.example.FootballManagement.enums.CardType;
 import com.example.FootballManagement.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +29,87 @@ public class StatisticsServiceImpl implements StatisticsService {
 
     @Override
     public List<TeamStandingDto> getLeagueTable() {
-        return teamService.getLeagueStandings();
+        // Build standings from finished matches to ensure points are up-to-date
+        Map<Long, TeamStandingDto> teamIdToStanding = new HashMap<>();
+
+        // Initialize standings for all teams
+        for (Team team : teamService.getAllTeams()) {
+            TeamStandingDto dto = new TeamStandingDto();
+            dto.setTeamId(team.getId());
+            dto.setTeamName(team.getName());
+            dto.setMatchesPlayed(0);
+            dto.setWins(0);
+            dto.setDraws(0);
+            dto.setLosses(0);
+            dto.setGoalsFor(0);
+            dto.setGoalsAgainst(0);
+            dto.setGoalDifference(0);
+            dto.setPoints(0);
+            dto.setPosition(null);
+            teamIdToStanding.put(team.getId(), dto);
+        }
+
+        // Aggregate over finished matches
+        for (Match match : matchService.getFinishedMatches()) {
+            if (match.getHomeTeam() == null || match.getAwayTeam() == null) continue;
+            Team home = match.getHomeTeam();
+            Team away = match.getAwayTeam();
+
+            int homeScore = match.getHomeTeamScore() == null ? 0 : match.getHomeTeamScore();
+            int awayScore = match.getAwayTeamScore() == null ? 0 : match.getAwayTeamScore();
+
+            TeamStandingDto homeDto = teamIdToStanding.get(home.getId());
+            TeamStandingDto awayDto = teamIdToStanding.get(away.getId());
+            if (homeDto == null || awayDto == null) continue;
+
+            // Matches played
+            homeDto.setMatchesPlayed(homeDto.getMatchesPlayed() + 1);
+            awayDto.setMatchesPlayed(awayDto.getMatchesPlayed() + 1);
+
+            // Goals for/against
+            homeDto.setGoalsFor(homeDto.getGoalsFor() + homeScore);
+            homeDto.setGoalsAgainst(homeDto.getGoalsAgainst() + awayScore);
+            awayDto.setGoalsFor(awayDto.getGoalsFor() + awayScore);
+            awayDto.setGoalsAgainst(awayDto.getGoalsAgainst() + homeScore);
+
+            // Result
+            if (homeScore > awayScore) {
+                homeDto.setWins(homeDto.getWins() + 1);
+                awayDto.setLosses(awayDto.getLosses() + 1);
+            } else if (homeScore < awayScore) {
+                awayDto.setWins(awayDto.getWins() + 1);
+                homeDto.setLosses(homeDto.getLosses() + 1);
+            } else {
+                homeDto.setDraws(homeDto.getDraws() + 1);
+                awayDto.setDraws(awayDto.getDraws() + 1);
+            }
+        }
+
+        // Finalize points and goal difference
+        List<TeamStandingDto> standings = new ArrayList<>(teamIdToStanding.values());
+        for (TeamStandingDto dto : standings) {
+            int gd = (dto.getGoalsFor() != null ? dto.getGoalsFor() : 0)
+                    - (dto.getGoalsAgainst() != null ? dto.getGoalsAgainst() : 0);
+            dto.setGoalDifference(gd);
+            int points = (dto.getWins() != null ? dto.getWins() : 0) * 3
+                    + (dto.getDraws() != null ? dto.getDraws() : 0);
+            dto.setPoints(points);
+        }
+
+        // Sort and assign positions
+        standings.sort(Comparator
+                .comparing(TeamStandingDto::getPoints, Comparator.nullsFirst(Comparator.naturalOrder())).reversed()
+                .thenComparing(TeamStandingDto::getGoalDifference, Comparator.nullsFirst(Comparator.naturalOrder())).reversed()
+                .thenComparing(TeamStandingDto::getGoalsFor, Comparator.nullsFirst(Comparator.naturalOrder())).reversed()
+                .thenComparing(TeamStandingDto::getTeamName, Comparator.nullsFirst(Comparator.naturalOrder()))
+        );
+
+        int pos = 1;
+        for (TeamStandingDto dto : standings) {
+            dto.setPosition(pos++);
+        }
+
+        return standings;
     }
 
     @Override
