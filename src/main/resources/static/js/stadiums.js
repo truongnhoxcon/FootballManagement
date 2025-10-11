@@ -55,9 +55,9 @@ function displayStadiums(stadiums) {
                         <i class="bi bi-building"></i>
                     </div>
                     <h3 class="stadium-name">${escapeHtml(stadium.name)}</h3>
-                    <p class="stadium-city mb-0">
+                    <p class="stadium-address mb-0">
                         <i class="bi bi-geo-alt-fill"></i>
-                        ${escapeHtml(stadium.city || 'N/A')}
+                        ${escapeHtml(stadium.address || 'N/A')}
                     </p>
                 </div>
                 
@@ -80,15 +80,6 @@ function displayStadiums(stadiums) {
                             </div>
                         </div>
                     ` : ''}
-                    ${stadium.country ? `
-                        <div class="stadium-info-item">
-                            <i class="bi bi-flag-fill me-2"></i>
-                            <div class="flex-grow-1">
-                                <div class="stadium-info-label">Quốc gia</div>
-                                <div class="stadium-info-value">${escapeHtml(stadium.country)}</div>
-                            </div>
-                        </div>
-                    ` : ''}
                 </div>
                 
                 <div class="stadium-card-footer">
@@ -107,22 +98,18 @@ function displayStadiums(stadiums) {
 // Add new stadium
 async function addStadium() {
     const name = document.getElementById('stadiumName').value.trim();
-    const city = document.getElementById('stadiumCity').value.trim();
     const capacity = document.getElementById('stadiumCapacity').value;
-    const country = document.getElementById('stadiumCountry').value.trim();
     const address = document.getElementById('stadiumAddress').value.trim();
     
-    if (!name || !city || !capacity) {
-        showError('Vui lòng điền đầy đủ thông tin bắt buộc');
+    if (!name || !capacity || !address) {
+        showError('Vui lòng điền đầy đủ thông tin bắt buộc (Tên sân, Sức chứa, Địa chỉ)');
         return;
     }
     
     const stadiumData = {
         name: name,
-        city: city,
         capacity: parseInt(capacity),
-        country: country || null,
-        address: address || null
+        address: address
     };
     
     try {
@@ -160,9 +147,7 @@ async function editStadium(stadiumId) {
             const stadium = data.data;
             document.getElementById('editStadiumId').value = stadium.id;
             document.getElementById('editStadiumName').value = stadium.name;
-            document.getElementById('editStadiumCity').value = stadium.city || '';
             document.getElementById('editStadiumCapacity').value = stadium.capacity || '';
-            document.getElementById('editStadiumCountry').value = stadium.country || '';
             document.getElementById('editStadiumAddress').value = stadium.address || '';
             
             new bootstrap.Modal(document.getElementById('editStadiumModal')).show();
@@ -177,22 +162,18 @@ async function editStadium(stadiumId) {
 async function updateStadium() {
     const stadiumId = document.getElementById('editStadiumId').value;
     const name = document.getElementById('editStadiumName').value.trim();
-    const city = document.getElementById('editStadiumCity').value.trim();
     const capacity = document.getElementById('editStadiumCapacity').value;
-    const country = document.getElementById('editStadiumCountry').value.trim();
     const address = document.getElementById('editStadiumAddress').value.trim();
     
-    if (!name || !city || !capacity) {
-        showError('Vui lòng điền đầy đủ thông tin bắt buộc');
+    if (!name || !capacity || !address) {
+        showError('Vui lòng điền đầy đủ thông tin bắt buộc (Tên sân, Sức chứa, Địa chỉ)');
         return;
     }
     
     const stadiumData = {
         name: name,
-        city: city,
         capacity: parseInt(capacity),
-        country: country || null,
-        address: address || null
+        address: address
     };
     
     try {
@@ -303,7 +284,6 @@ function setupSearchListener() {
         // Client-side search
         const filtered = allStadiums.filter(stadium => 
             (stadium.name && stadium.name.toLowerCase().includes(searchTerm)) ||
-            (stadium.city && stadium.city.toLowerCase().includes(searchTerm)) ||
             (stadium.address && stadium.address.toLowerCase().includes(searchTerm))
         );
         
@@ -336,9 +316,9 @@ function updateStatistics(stadiums) {
     document.getElementById('largestStadium').textContent = largest.name.length > 15 ? 
         largest.name.substring(0, 15) + '...' : largest.name;
     
-    // Unique cities
-    const cities = new Set(stadiums.map(s => s.city).filter(c => c));
-    document.getElementById('totalCities').textContent = cities.size;
+    // Unique addresses (since we don't have city field)
+    const addresses = new Set(stadiums.map(s => s.address).filter(a => a));
+    document.getElementById('totalCities').textContent = addresses.size;
 }
 
 // Utility functions

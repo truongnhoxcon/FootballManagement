@@ -18,7 +18,26 @@ async function loadCoaches() {
         const data = await response.json();
         
         if (data.success) {
-            allCoaches = data.data;
+            // Load team information for each coach
+            const coachesWithTeamInfo = await Promise.all(
+                data.data.map(async (coach) => {
+                    try {
+                        const teamResponse = await fetch(`/api/teams/by-coach/${coach.id}`);
+                        const teamData = await teamResponse.json();
+                        return {
+                            ...coach,
+                            team: teamData.success ? teamData.data : null
+                        };
+                    } catch (error) {
+                        console.error(`Error loading team info for coach ${coach.id}:`, error);
+                        return {
+                            ...coach,
+                            team: null
+                        };
+                    }
+                })
+            );
+            allCoaches = coachesWithTeamInfo;
             displayCoaches(allCoaches);
             updateStatistics(allCoaches);
         } else {
@@ -88,7 +107,7 @@ function displayCoaches(coaches) {
                             <div class="coach-info-label">Trạng thái</div>
                             <div class="coach-info-value">
                                 ${hasTeam ? 
-                                    `<span class="status-badge with-team"><i class="bi bi-check-circle-fill me-1"></i>${escapeHtml(coach.team.name)}</span>` :
+                                    `<span class="status-badge with-team"><i class="bi bi-check-circle-fill me-1"></i>Đang dẫn dắt: ${escapeHtml(coach.team.name)}</span>` :
                                     '<span class="status-badge available"><i class="bi bi-clock-history me-1"></i>Chưa có đội</span>'
                                 }
                             </div>
@@ -140,7 +159,27 @@ async function filterCoaches() {
         const data = await response.json();
         
         if (data.success) {
-            allCoaches = data.data;
+            // Load team information for each coach
+            const coachesWithTeamInfo = await Promise.all(
+                data.data.map(async (coach) => {
+                    try {
+                        const teamResponse = await fetch(`/api/teams/by-coach/${coach.id}`);
+                        const teamData = await teamResponse.json();
+                        return {
+                            ...coach,
+                            team: teamData.success ? teamData.data : null
+                        };
+                    } catch (error) {
+                        console.error(`Error loading team info for coach ${coach.id}:`, error);
+                        return {
+                            ...coach,
+                            team: null
+                        };
+                    }
+                })
+            );
+            
+            allCoaches = coachesWithTeamInfo;
             
             // Apply additional filtering if both filters are selected
             if (minExperience && (status === 'available' || status === 'with-team')) {
@@ -301,12 +340,20 @@ async function deleteCoach(coachId, coachName) {
 // View coach details
 async function viewCoachDetails(coachId) {
     try {
-        const response = await fetch(`${API_BASE_URL}/${coachId}`);
-        const data = await response.json();
+        const [coachResponse, teamResponse] = await Promise.all([
+            fetch(`${API_BASE_URL}/${coachId}`),
+            fetch(`/api/teams/by-coach/${coachId}`)
+        ]);
         
-        if (data.success) {
-            const coach = data.data;
-            const hasTeam = coach.team && coach.team.name;
+        const [coachData, teamData] = await Promise.all([
+            coachResponse.json(),
+            teamResponse.json()
+        ]);
+        
+        if (coachData.success) {
+            const coach = coachData.data;
+            const team = teamData.success ? teamData.data : null;
+            const hasTeam = team && team.name;
             const age = calculateAge(coach.birthDate);
             
             document.getElementById('coachDetailsContent').innerHTML = `
@@ -336,7 +383,7 @@ async function viewCoachDetails(coachId) {
                             <div class="detail-content">
                                 <h6>Trạng thái</h6>
                                 <p>${hasTeam ? 
-                                    `Đang dẫn dắt đội <strong>${escapeHtml(coach.team.name)}</strong>` :
+                                    `Đang dẫn dắt đội <strong>${escapeHtml(team.name)}</strong>` :
                                     'Chưa có đội bóng'
                                 }</p>
                             </div>
@@ -437,7 +484,26 @@ function setupSearchListener() {
             const data = await response.json();
             
             if (data.success) {
-                allCoaches = data.data;
+                // Load team information for each coach in search results
+                const coachesWithTeamInfo = await Promise.all(
+                    data.data.map(async (coach) => {
+                        try {
+                            const teamResponse = await fetch(`/api/teams/by-coach/${coach.id}`);
+                            const teamData = await teamResponse.json();
+                            return {
+                                ...coach,
+                                team: teamData.success ? teamData.data : null
+                            };
+                        } catch (error) {
+                            console.error(`Error loading team info for coach ${coach.id}:`, error);
+                            return {
+                                ...coach,
+                                team: null
+                            };
+                        }
+                    })
+                );
+                allCoaches = coachesWithTeamInfo;
                 displayCoaches(allCoaches);
                 updateStatistics(allCoaches);
             }

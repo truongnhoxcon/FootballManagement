@@ -363,8 +363,9 @@ async function loadStatistics() {
         
         if (cardsData.success && cardsData.data.length > 0) {
             const mostCards = cardsData.data[0];
+            const totalCards = (mostCards.yellowCards || 0) + (mostCards.redCards || 0);
             document.getElementById('mostCards').textContent = 
-                `${mostCards.playerName} (${mostCards.totalCards} thẻ)`;
+                `${mostCards.playerName} (${totalCards} thẻ)`;
         }
     } catch (error) {
         console.error('Error loading statistics:', error);

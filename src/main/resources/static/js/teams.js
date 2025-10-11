@@ -18,7 +18,26 @@ async function loadTeams() {
         const data = await response.json();
         
         if (data.success) {
-            displayTeams(data.data);
+            // Load player count for each team
+            const teamsWithPlayerCount = await Promise.all(
+                data.data.map(async (team) => {
+                    try {
+                        const playerCountResponse = await fetch(`${API_BASE_URL}/${team.id}/player-count`);
+                        const playerCountData = await playerCountResponse.json();
+                        return {
+                            ...team,
+                            playerCount: playerCountData.success ? playerCountData.data : 0
+                        };
+                    } catch (error) {
+                        console.error(`Error loading player count for team ${team.id}:`, error);
+                        return {
+                            ...team,
+                            playerCount: 0
+                        };
+                    }
+                })
+            );
+            displayTeams(teamsWithPlayerCount);
         } else {
             showError('Không thể tải danh sách đội bóng');
         }
@@ -88,7 +107,7 @@ function displayTeams(teams) {
                         <div class="flex-grow-1">
                             <div class="team-info-label">Số cầu thủ</div>
                             <div class="team-info-value">
-                                <span class="badge bg-success">${team.players ? team.players.length : 0} cầu thủ</span>
+                                <span class="badge bg-success">${team.playerCount || 0} cầu thủ</span>
                             </div>
                         </div>
                     </div>
@@ -428,7 +447,26 @@ function setupSearchListener() {
             const data = await response.json();
             
             if (data.success) {
-                displayTeams(data.data);
+                // Load player count for each team in search results
+                const teamsWithPlayerCount = await Promise.all(
+                    data.data.map(async (team) => {
+                        try {
+                            const playerCountResponse = await fetch(`${API_BASE_URL}/${team.id}/player-count`);
+                            const playerCountData = await playerCountResponse.json();
+                            return {
+                                ...team,
+                                playerCount: playerCountData.success ? playerCountData.data : 0
+                            };
+                        } catch (error) {
+                            console.error(`Error loading player count for team ${team.id}:`, error);
+                            return {
+                                ...team,
+                                playerCount: 0
+                            };
+                        }
+                    })
+                );
+                displayTeams(teamsWithPlayerCount);
             }
         } catch (error) {
             console.error('Error searching teams:', error);
