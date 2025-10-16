@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Quản Lý Vòng Bảng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/groups.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="bi bi-trophy-fill me-2 text-success"></i>Football Management</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/teams.html">Đội Bóng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/players.html">Cầu Thủ</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/groups.html">Bảng Đấu</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="header-section bg-gradient-green text-white py-5">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div>
+                <h1 class="display-5 fw-bold mb-1"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Quản Lý Vòng Bảng</h1>
+                <p class="mb-0">Tạo bảng, quản lý đội, lịch thi đấu, kết quả và BXH</p>
+            </div>
+            <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#createGroupModal"><i class="bi bi-plus-circle me-2"></i>Tạo Bảng</button>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <strong>Danh sách bảng</strong>
+                            <div class="d-flex align-items-center gap-2">
+                                <input id="groupSearch" class="form-control form-control-sm" placeholder="Tìm bảng..." style="max-width: 200px" oninput="renderGroupList()" />
+                                <button class="btn btn-sm btn-outline-success" onclick="loadGroups()"><i class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                        </div>
+                        <div class="list-group list-group-flush" id="groupList"></div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div id="groupContent" style="display:none;">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="mb-0" id="groupTitle">Bảng</h3>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" onclick="openAddTeamModal()"><i class="bi bi-plus-square me-1"></i>Thêm đội</button>
+                                <button class="btn btn-danger" onclick="deleteCurrentGroup()"><i class="bi bi-trash me-1"></i>Xóa bảng</button>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <strong>Đội trong bảng</strong>
+                                        <input id="teamSearch" class="form-control form-control-sm" placeholder="Tìm đội..." style="max-width:220px" oninput="filterTeamsInGroup()" />
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Đội</th>
+                                                    <th>Tr</th>
+                                                    <th>Th</th>
+                                                    <th>Thua</th>
+                                                    <th>BT</th>
+                                                    <th>BB</th>
+                                                    <th>HS</th>
+                                                    <th>Điểm</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="groupTeamsBody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header"><strong>Lịch thi đấu</strong></div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Trận</th>
+                                                    <th>Thời gian</th>
+                                                    <th>Tỷ số</th>
+                                                    <th>Trạng thái</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="groupMatchesBody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="emptyState" class="text-center text-muted py-5">Chọn một bảng để quản lý</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Group Modal -->
+    <div class="modal fade" id="createGroupModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>Tạo bảng mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Tên bảng</label>
+                        <input id="groupNameInput" class="form-control" placeholder="Ví dụ: Bảng A" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button class="btn btn-success" onclick="createGroup()">Tạo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Team Modal -->
+    <div class="modal fade" id="addTeamModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-plus-square me-2"></i>Thêm đội vào bảng</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <select id="teamSelect" class="form-select"></select>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button class="btn btn-primary" onclick="addTeamToGroup()">Thêm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Match Result Modal -->
+    <div class="modal fade" id="updateResultModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i>Cập nhật kết quả</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-2">
+                        <div class="col">
+                            <label class="form-label">Đội nhà</label>
+                            <input id="homeScoreInput" type="number" min="0" class="form-control" />
+                        </div>
+                        <div class="col">
+                            <label class="form-label">Đội khách</label>
+                            <input id="awayScoreInput" type="number" min="0" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button class="btn btn-warning" onclick="submitUpdateResult()">Cập nhật</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/groups.js"></script>
+</body>
+</html>
+
+

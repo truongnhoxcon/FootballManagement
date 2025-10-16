@@ -1,0 +1,6 @@
+.header-section.bg-gradient-green { background: linear-gradient(90deg, #198754, #20c997); }
+.list-group-item .btn { padding: 0.15rem 0.35rem; }
+.table td, .table th { vertical-align: middle; }
+.management-card, .feature-card, .team-card { text-decoration: none; }
+
+
